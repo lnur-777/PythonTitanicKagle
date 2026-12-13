@@ -85,4 +85,22 @@ model.fit(X_train, y_train)
 val_predictions = model.predict(X_val)
 print("Validation Accuracy:", accuracy_score(y_val, val_predictions))
 
+# Modeli bütün train datası (891 sətir) üzərində öyrədirik
+final_model = RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42)
+final_model.fit(X, y)
+
+# Test datası (418 sətir) üçün proqnozları alırıq
+test_predictions = final_model.predict(X_test)
+
+submission = pd.DataFrame({
+    'PassengerId': test_df['PassengerId'],
+    'Survived': test_predictions
+})
+
+# İndeks nömrələrini fayla yazmamaq üçün index=False veririk
+submission.to_csv('submission.csv', index=False)
+
+print("Fayl uğurla yaradıldı! İlk 5 sətir:")
+print(submission.head())
+
 
